@@ -5,15 +5,58 @@ service cloud.firestore {
       return request.auth != null;
     }
 
-    // Replace with your admin email — must match NEXT_PUBLIC_ADMIN_EMAIL
+    // Admin emails, lowercase — must match NEXT_PUBLIC_ADMIN_EMAIL
     function isAdmin() {
       return isSignedIn()
-        && request.auth.token.email.lower() == 'naishaagarwal060611@gmail.com';
+        && request.auth.token.email.lower() in [
+          'naishaagarwal060611@gmail.com',
+          'sonam.dobriyal@athenaeducation.co.in'
+        ];
+    }
+
+    // Written by the dashboard's QuestionManager; read by the dashboard and the device.
+    function isValidQuestion() {
+      let d = request.resource.data;
+      return d.text is string && d.text.size() > 0 && d.text.size() <= 240
+        && d.dialPointers is list
+        && d.dialPointers.size() >= 2 && d.dialPointers.size() <= 4
+        && (!('order' in d) || d.order is int)
+        && (!('active' in d) || d.active is bool);
+    }
+
+    // Shape of a response written by the ESP32-C3 at the end of a run.
+    function isValidResponse() {
+      let d = request.resource.data;
+      return d.keys().hasOnly(['deviceId', 'userEmail', 'submittedAt',
+                               'questionCount', 'totalScore', 'maxScore', 'answers',
+                               'phase', 'sessionId'])
+        && d.keys().hasAll(['deviceId', 'userEmail', 'submittedAt',
+                            'questionCount', 'totalScore', 'maxScore', 'answers'])
+        && d.deviceId is string && d.deviceId.size() <= 64
+        && d.userEmail is string
+        && d.userEmail.lower() == request.auth.token.email.lower()
+        && d.submittedAt == request.time
+        && d.questionCount is int && d.questionCount > 0 && d.questionCount <= 30
+        && d.totalScore is int && d.totalScore >= 0
+        && d.maxScore is int && d.totalScore <= d.maxScore
+        && d.answers is list && d.answers.size() == d.questionCount
+        && (!('phase' in d) || d.phase in ['before', 'after'])
+        && (!('sessionId' in d) || (d.sessionId is string && d.sessionId.size() <= 64));
     }
 
     match /questions/{questionId} {
       allow read: if isSignedIn();
-      allow create, update, delete: if isAdmin();
+      allow create, update: if isAdmin() && isValidQuestion();
+      allow delete: if isAdmin();
+    }
+
+    match /responses/{responseId} {
+      allow create: if isSignedIn() && isValidResponse();
+      // Users see responses the device uploaded under their own login (Progress page).
+      allow read: if isAdmin()
+        || (isSignedIn() && resource.data.userEmail == request.auth.token.email);
+      allow delete: if isAdmin();
+      allow update: if false;
     }
   }
 }

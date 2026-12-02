@@ -1,8 +1,7 @@
 "use client";
 
 import { AppShell } from "@/components/AppShell";
-import { QuestionManager } from "@/components/admin/QuestionManager";
-import { RequireAuth } from "@/components/RequireAuth";
+import { QuestionManager } from "@/components/admin/QuestionManager";import { RequireAuth } from "@/components/RequireAuth";
 import { useAuth } from "@/context/AuthContext";
 
 export default function SettingsPage() {
@@ -52,7 +51,6 @@ function SettingsContent() {
           </div>
           <QuestionManager />
         </section>
-      )}
-    </div>
+      )}    </div>
   );
 }

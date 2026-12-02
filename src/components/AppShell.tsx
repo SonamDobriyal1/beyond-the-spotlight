@@ -11,8 +11,6 @@ import {
   IconLeaf,
   IconPanel,
   IconPencil,
-  IconPeople,
-  IconPerson,
   IconProgress,
   IconScales,
   IconSettings,
@@ -21,8 +19,6 @@ import {
 
 const NAV = [
   { href: "/dashboard", label: "Dashboard", icon: IconDashboard },
-  { href: "/before-you-speak", label: "Before You Speak", icon: IconPerson },
-  { href: "/experiences", label: "My Speaking Experiences", icon: IconPeople },
   { href: "/prediction", label: "Prediction vs Reality", icon: IconScales },
   { href: "/progress", label: "My Progress", icon: IconProgress },
   { href: "/settings", label: "Settings", icon: IconSettings },

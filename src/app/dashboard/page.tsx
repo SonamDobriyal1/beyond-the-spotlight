@@ -2,7 +2,7 @@
 
 import { AppShell } from "@/components/AppShell";
 import { RequireAuth } from "@/components/RequireAuth";
-import { IconClock, IconLeaf, IconPeople } from "@/components/icons";
+import { IconLeaf } from "@/components/icons";
 
 export default function DashboardPage() {
   return (
@@ -51,36 +51,6 @@ function DashboardContent() {
             A quick pulse check before you prepare. Notice your body, then choose
             what would help.
           </p>
-        </article>
-
-        <article className="dash-card">
-          <div className="dash-card-top">
-            <p className="dash-card-label">Upcoming</p>
-            <span className="studio-pill studio-pill--purple">Preparing</span>
-          </div>
-          <h3>English class presentation</h3>
-          <div className="dash-meta">
-            <div className="dash-meta-row">
-              <IconClock />
-              <span>Tomorrow · 10:30 AM</span>
-            </div>
-            <div className="dash-meta-row">
-              <IconPeople />
-              <span>~25 classmates · familiar</span>
-            </div>
-          </div>
-        </article>
-
-        <article className="dash-card">
-          <div className="dash-card-top">
-            <p className="dash-card-label">Latest Memory</p>
-            <span className="studio-pill studio-pill--gray">Demo reflection</span>
-          </div>
-          <h3>Classroom discussion</h3>
-          <blockquote className="dash-quote">
-            “I predicted I&apos;d freeze. I spoke for two minutes and people
-            nodded along.”
-          </blockquote>
         </article>
       </section>
     </>
