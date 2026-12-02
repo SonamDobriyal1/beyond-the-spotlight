@@ -1,0 +1,19 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    // Replace with your admin email — must match NEXT_PUBLIC_ADMIN_EMAIL
+    function isAdmin() {
+      return isSignedIn()
+        && request.auth.token.email.lower() == 'naishaagarwal060611@gmail.com';
+    }
+
+    match /questions/{questionId} {
+      allow read: if isSignedIn();
+      allow create, update, delete: if isAdmin();
+    }
+  }
+}
